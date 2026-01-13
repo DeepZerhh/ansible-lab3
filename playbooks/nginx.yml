@@ -1,0 +1,44 @@
+---
+- name: Installer et configurer NGINX
+  hosts: all
+  become: true
+
+  tasks:
+  - name: Installer nginx
+    ansible.builtin.apt:
+      name: nginx
+      state: present
+      update_cache: yes
+
+  - name: Créer un répertoire applicatif
+    ansible.builtin.file:
+      path: /opt/app
+      state: directory
+      owner: www-data
+      group: www-data
+      mode: "0755"
+
+  - name: Copier une page HTML
+    ansible.builtin.copy:
+      dest: /var/www/html/index.html
+      content: |
+        <html>
+        <body>
+        <h1>NGINX déployé avec Ansible</h1>
+        </body>
+        </html>
+      owner: www-data
+      group: www-data
+      mode: "0644"
+
+  - name: Démarrer et activer nginx
+    ansible.builtin.service:
+      name: nginx
+      state: started
+      enabled: true
+
+  - name: Créer un utilisateur applicatif
+    ansible.builtin.user:
+      name: appuser
+      shell: /bin/bash
+      create_home: yes
