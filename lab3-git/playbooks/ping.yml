@@ -1,0 +1,7 @@
+---
+- name: Lab3 - Test connectivité Ansible
+  hosts: linux
+  become: true
+  tasks:
+    - name: Test ping module
+      ansible.builtin.ping:
